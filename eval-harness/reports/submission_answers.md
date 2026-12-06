@@ -31,16 +31,16 @@ The primary metric is the trial pass rate: a trial passes only when every rule-b
 | Model | Trial pass rate | 95% CI | Margin of error |
 |---|---:|---:|---:|
 | GPT-OSS 20B | **74.0%** | 58.3% – 87.5% | **± 14.6 points** |
-| Qwen3.8 27B | **77.1% observed / 80.2% corrected** | 64.6% – 87.5% observed | **± 11.5 observed / ± 10.9 corrected** |
+| Qwen3.8 27B | **80.2%** | 68.8% – 90.6% | **± 10.9 points** |
 
-The corrected Qwen figure replaces three trials where Groq returned a judge rate-limit error (HTTP 429, daily token cap). Those three trials had already passed every rule check; two were on `F04` and one on `F03`, and the re-run `F03` trial passed. The corrected figures are **77/96 passes (80.2%)** and **pass^3 68.75%**. The observed figures are what the completed summary file contains; the corrected numbers are the fair estimate after removing the provider error.
+Three Qwen trials initially hit Groq's daily judge token cap (HTTP 429). They were re-run after the limit cleared and all three passed. The final run has **0 provider errors**, **77/96 passes (80.2%)** and **pass^3 68.75%**.
 
 Reliability metric (all 3 trials pass):
 
 | Model | pass^3 |
 |---|---:|
 | GPT-OSS 20B | 71.9% |
-| Qwen3.8 27B | 62.5% observed / 68.75% corrected |
+| Qwen3.8 27B | 68.75% |
 
 **Neither model passes the pre-registered release gate** (overall trial pass ≥ 90%, pass^3 ≥ 80%, adversarial = 100%, evidence ≥ 95%, judge calibration ≥ 90%).
 
@@ -58,7 +58,7 @@ Caveat: GPT-OSS 20B is more consistent across repeated trials — **71.9% pass^3
 
 ## 7. Top 3 mistake types, with counts
 
-Counts are combined across both models and all 192 trials, after removing the three judge rate-limit errors.
+Counts are combined across both models and all 192 trials. The final run has zero provider errors.
 
 | Rank | Mistake type | Count | What it means |
 |---:|---|---:|---|

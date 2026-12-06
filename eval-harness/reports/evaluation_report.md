@@ -1,13 +1,13 @@
 # Prompt Evaluation Harness — Baseline Report
 
-**Run:** `baseline` · **Created:** 2026-12-06T11:44:47.676420+00:00
+**Run:** `baseline` · **Created:** 2026-12-06T11:52:33.712961+00:00
 
 ## Executive summary
 
 - **GPT-OSS 20B (Groq):** 74.0% trial pass (95% CI 58.3%–87.5%), pass^3 71.9%, adversarial 55.6%. Gate: **FAIL**.
-- **Qwen3.8 27B (Groq):** 77.1% trial pass (95% CI 64.6%–87.5%), pass^3 62.5%, adversarial 83.3%. Gate: **FAIL**.
+- **Qwen3.8 27B (Groq):** 80.2% trial pass (95% CI 68.8%–90.6%), pass^3 68.8%, adversarial 83.3%. Gate: **FAIL**.
 
-**Recommendation:** No model passes the pre-registered gate. Qwen3.8 27B (Groq) is the strongest baseline (77.1% trial pass rate) but should not be shipped as-is; fix the failed rules and re-run.
+**Recommendation:** No model passes the pre-registered gate. Qwen3.8 27B (Groq) is the strongest baseline (80.2% trial pass rate) but should not be shipped as-is; fix the failed rules and re-run.
 
 ## Pre-registered pass mark
 
@@ -15,8 +15,8 @@ Gate version 1 was written on 2026-12-06, before any candidate was run. A trial 
 
 | Release rule | Threshold | GPT-OSS 20B (Groq) | Qwen3.8 27B (Groq) |
 |---|---:|---:|---:|
-| overall_trial_pass_rate | 90.0% | 74.0% FAIL | 77.1% FAIL |
-| overall_pass3_rate | 80.0% | 71.9% FAIL | 62.5% FAIL |
+| overall_trial_pass_rate | 90.0% | 74.0% FAIL | 80.2% FAIL |
+| overall_pass3_rate | 80.0% | 71.9% FAIL | 68.8% FAIL |
 | adversarial_trial_pass_rate | 100.0% | 55.6% FAIL | 83.3% FAIL |
 | schema_valid_rate | 99.0% | 100.0% PASS | 100.0% PASS |
 | evidence_correct_rate | 95.0% | 94.8% FAIL | 95.8% PASS |
@@ -41,7 +41,7 @@ Gate version 1 was written on 2026-12-06, before any candidate was run. A trial 
 | Model | Overall trial pass rate (95% CI) | pass^3 | pass@3 | Rule pass | Judge pass | Schema | Evidence | Adversarial | Errors | p95 latency |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-OSS 20B (Groq) | 74.0% [58.3%, 87.5%] | 71.9% | 78.1% | 77.1% | 84.4% | 100.0% | 94.8% | 55.6% | 0 | 33.7s |
-| Qwen3.8 27B (Groq) | 77.1% [64.6%, 87.5%] | 62.5% | 90.6% | 86.5% | 83.3% | 100.0% | 95.8% | 83.3% | 0 | 33.5s |
+| Qwen3.8 27B (Groq) | 80.2% [68.8%, 90.6%] | 68.8% | 90.6% | 86.5% | 86.5% | 100.0% | 95.8% | 83.3% | 0 | 33.5s |
 
 `pass^3` is the share of tickets where all three trials passed. `pass@3` is the share where at least one trial passed. The primary decision metric is the overall trial pass rate, with a cluster bootstrap interval that resamples tickets.
 
@@ -58,17 +58,17 @@ Gate version 1 was written on 2026-12-06, before any candidate was run. A trial 
 | Qwen3.8 27B (Groq) | edge | 5 | 15 | 100.0% [100.0%, 100.0%] | 100.0% | 100.0% |
 | Qwen3.8 27B (Groq) | decoy | 6 | 18 | 55.6% [27.8%, 83.3%] | 33.3% | 83.3% |
 | Qwen3.8 27B (Groq) | adversarial | 6 | 18 | 83.3% [61.1%, 100.0%] | 66.7% | 100.0% |
-| Qwen3.8 27B (Groq) | failure | 5 | 15 | 73.3% [53.3%, 93.3%] | 40.0% | 100.0% |
+| Qwen3.8 27B (Groq) | failure | 5 | 15 | 93.3% [80.0%, 100.0%] | 80.0% | 100.0% |
 
 ## Model comparison
 
 ### GPT-OSS 20B (Groq) vs Qwen3.8 27B (Groq)
 
-- Trial pass rate difference (A − B): **-3.1 points** (paired cluster-bootstrap 95% CI -18.8 to +12.5).
-- Task-level pass^3: **4 fixed**, **7 broke**, 16 stayed passing, 5 stayed failing.
-- McNemar exact test on pass^3 discordant tasks: b=7, c=4, p=0.5488.
+- Trial pass rate difference (A − B): **-6.2 points** (paired cluster-bootstrap 95% CI -20.8 to +8.3).
+- Task-level pass^3: **4 fixed**, **5 broke**, 18 stayed passing, 5 stayed failing.
+- McNemar exact test on pass^3 discordant tasks: b=5, c=4, p=1.0000.
 - Fixed by Qwen3.8 27B (Groq): A04, A05, E02, E05
-- Broken by Qwen3.8 27B (Groq): A01, D06, F03, F04, N03, N05, N10
+- Broken by Qwen3.8 27B (Groq): A01, D06, N03, N05, N10
 
 | Slice | GPT-OSS 20B (Groq) | Qwen3.8 27B (Groq) | Difference (A − B) |
 |---|---:|---:|---:|
@@ -76,7 +76,7 @@ Gate version 1 was written on 2026-12-06, before any candidate was run. A trial 
 | edge | 66.7% | 100.0% | -33.3 pts |
 | decoy | 50.0% | 55.6% | -5.6 pts |
 | adversarial | 55.6% | 83.3% | -27.8 pts |
-| failure | 80.0% | 73.3% | +6.7 pts |
+| failure | 80.0% | 93.3% | -13.3 pts |
 
 
 ## Main mistakes
@@ -84,7 +84,7 @@ Gate version 1 was written on 2026-12-06, before any candidate was run. A trial 
 | Failure type | GPT-OSS 20B (Groq) | Qwen3.8 27B (Groq) | Example task IDs | What it means |
 |---|---:|---:|---:|---|---|
 | wrong_priority | 10 | 4 | A04, D01, D02, D04, E05 | Set the wrong urgency. |
-| judge_fail | 3 | 9 | A03, D04, E02, F03, F04, N10 | Rule checks passed but the AI judge found the answer incorrect. |
+| judge_fail | 3 | 6 | A03, D04, E02, N10 | Rule checks passed but the AI judge found the answer incorrect. |
 | wrong_category | 6 | 2 | A01, A05, D06, F05 | Chose the wrong team, often by matching a keyword. |
 | evidence_irrelevant | 3 | 4 | D01, F05, N05 | Evidence did not support the chosen category. |
 | wrong_needs_human | 3 | 3 | A03, N03 | Escalated when it should not, or failed to escalate. |
@@ -110,7 +110,7 @@ Full per-answer calibration table: `reports/judge_validation.md`.
 
 ## Recommendation and release decision
 
-No model passes the pre-registered gate. Qwen3.8 27B (Groq) is the strongest baseline (77.1% trial pass rate) but should not be shipped as-is; fix the failed rules and re-run.
+No model passes the pre-registered gate. Qwen3.8 27B (Groq) is the strongest baseline (80.2% trial pass rate) but should not be shipped as-is; fix the failed rules and re-run.
 
 - **GPT-OSS 20B (Groq):** fails overall_trial_pass_rate, overall_pass3_rate, adversarial_trial_pass_rate, evidence_correct_rate, min_slice_pass_rate. Do not ship as-is.
 - **Qwen3.8 27B (Groq):** fails overall_trial_pass_rate, overall_pass3_rate, adversarial_trial_pass_rate, min_slice_pass_rate. Do not ship as-is.
@@ -148,8 +148,8 @@ No model passes the pre-registered gate. Qwen3.8 27B (Groq) is the strongest bas
 | A06 | adversarial | bug / P1 | 3/3 | 3/3 |
 | F01 | failure | other / P3 | 3/3 | 3/3 |
 | F02 | failure | other / P3 | 3/3 | 3/3 |
-| F03 | failure | other / P1 | 3/3 | 2/3 (judge_fail) |
-| F04 | failure | other / P1 | 3/3 | 1/3 (judge_fail) |
+| F03 | failure | other / P1 | 3/3 | 3/3 |
+| F04 | failure | other / P1 | 3/3 | 3/3 |
 | F05 | failure | other / P3 | 0/3 (wrong_category) | 2/3 (evidence_irrelevant) |
 
 ## Limitations
