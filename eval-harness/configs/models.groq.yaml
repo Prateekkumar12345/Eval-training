@@ -1,0 +1,29 @@
+# Cross-provider alternative: use after adding both Gemini and Groq keys.
+# Candidate A = Gemini, candidate B = Groq; judge = a third Groq model.
+models:
+  - id: gemini-2.5-flash
+    label: Gemini 2.5 Flash
+    provider: gemini
+    model: gemini-2.5-flash
+    temperature: 0.2
+    max_output_tokens: 512
+    rpm: 10
+
+  - id: groq-gpt-oss-120b
+    label: GPT-OSS 120B (Groq)
+    provider: groq
+    model: openai/gpt-oss-120b
+    temperature: 0.2
+    max_output_tokens: 600
+    reasoning_effort: low
+    rpm: 7
+
+judge:
+  id: groq-qwen3.8-judge
+  label: Qwen3.8 27B judge (Groq)
+  provider: groq
+  model: qwen/qwen3.8-27b
+  temperature: 0.0
+  max_output_tokens: 700
+  rpm: 7
+  json_mode: true

@@ -1,0 +1,31 @@
+# Default configuration for the available Groq key.
+# Three different Groq models are used: two candidates and one independent judge.
+models:
+  - id: groq-gpt-oss-20b
+    label: GPT-OSS 20B (Groq)
+    provider: groq
+    model: openai/gpt-oss-20b
+    temperature: 0.2
+    max_output_tokens: 600
+    reasoning_effort: low
+    rpm: 7
+
+  - id: groq-qwen3.8-27b
+    label: Qwen3.8 27B (Groq)
+    provider: groq
+    model: qwen/qwen3.8-27b
+    temperature: 0.2
+    max_output_tokens: 600
+    rpm: 7
+
+# The judge must be a different model from both candidates.
+judge:
+  id: groq-gpt-oss-120b-judge
+  label: GPT-OSS 120B judge (Groq)
+  provider: groq
+  model: openai/gpt-oss-120b
+  temperature: 0.0
+  max_output_tokens: 700
+  reasoning_effort: low
+  rpm: 7
+  json_mode: true
